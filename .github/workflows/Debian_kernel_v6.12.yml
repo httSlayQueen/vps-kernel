@@ -187,6 +187,11 @@ jobs:
         # 严格匹配 Debian 12 默认的 LSM 加载顺序
         scripts/config --set-str CONFIG_LSM "landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor,bpf"
 
+        # ==========================================
+        # 额外配置
+        # ==========================================
+        scripts/config --enable CONFIG_ZRAM_BACKEND_LZ4
+
         # 生成最终内核配置
         make olddefconfig
 
